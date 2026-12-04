@@ -24,6 +24,7 @@ export type Database = {
           notes: string
           prescription_id: string
         }
+        ComputedFields: never
         Insert: {
           administered_by: string
           administration_date: string
@@ -71,6 +72,7 @@ export type Database = {
           status: string
           symptoms: string
         }
+        ComputedFields: never
         Insert: {
           consent_at?: string
           created_at?: string
@@ -117,6 +119,7 @@ export type Database = {
           reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           paused?: boolean
@@ -151,6 +154,7 @@ export type Database = {
           vet_id: string
           vet_name: string
         }
+        ComputedFields: never
         Insert: {
           consultation_type: string
           created_at?: string
@@ -231,6 +235,7 @@ export type Database = {
           record_id: string
           vet_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
@@ -259,6 +264,7 @@ export type Database = {
           blocker_id: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -298,6 +304,7 @@ export type Database = {
           recommendations: string
           supersedes_id: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           assessment: string
@@ -353,6 +360,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           body: string
@@ -396,6 +404,7 @@ export type Database = {
           read_at: string | null
           recipient_id: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id?: string | null
           created_at?: string
@@ -450,6 +459,7 @@ export type Database = {
           vet_name: string
           withdrawal_guidance: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           author_id: string
@@ -527,6 +537,7 @@ export type Database = {
           reporter_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           created_at?: string
@@ -580,6 +591,7 @@ export type Database = {
           scopes: string[]
           vet_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -635,6 +647,7 @@ export type Database = {
           starts_at: string
           vet_id: string
         }
+        ComputedFields: never
         Insert: {
           consultation_type: string
           created_at?: string
@@ -672,6 +685,7 @@ export type Database = {
           room_name: string
           room_url: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           expires_at: string
@@ -709,6 +723,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -770,6 +785,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acquisition_date?: string | null
           acquisition_source?: string | null
@@ -836,6 +852,7 @@ export type Database = {
           preferred_language: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -882,6 +899,7 @@ export type Database = {
           veterinarian_name: string | null
           veterinary_assessment: string | null
         }
+        ComputedFields: never
         Insert: {
           administered_by?: string | null
           administration_date?: string | null
@@ -941,6 +959,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -969,6 +988,7 @@ export type Database = {
           vaccination_date: string
           vaccine_name: string
         }
+        ComputedFields: never
         Insert: {
           administered_by_name?: string | null
           batch_number?: string | null
@@ -1022,6 +1042,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           biography?: string
           consultation_types?: string[]
@@ -1076,6 +1097,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1128,6 +1150,7 @@ export type Database = {
           preferred_language: string
           user_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1165,7 +1188,10 @@ export type Database = {
       }
       care_can_access: { Args: { _appointment: string }; Returns: boolean }
       care_clinical_author: { Args: { _id: string }; Returns: boolean }
-      care_followup_notifications: { Args: never; Returns: undefined }
+      care_followup_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       care_has_share: {
         Args: {
           _farmer: string
@@ -1219,7 +1245,7 @@ export type Database = {
         Returns: string
       }
       care_report_metadata: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           id: string
@@ -1267,7 +1293,7 @@ export type Database = {
         Args: { _id: string; _status: string }
         Returns: undefined
       }
-      farm_today: { Args: never; Returns: string }
+      farm_today: { Args: Record<PropertyKey, never>; Returns: string }
       farmer_reminders: {
         Args: { _horizon?: number; _today: string }
         Returns: {
@@ -1303,7 +1329,7 @@ export type Database = {
       }
       is_approved_vet: { Args: { _vet: string }; Returns: boolean }
       livestock_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_records: number
           animals_in_groups: number
@@ -1321,7 +1347,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      treatment_count: { Args: never; Returns: number }
+      treatment_count: { Args: Record<PropertyKey, never>; Returns: number }
       vaccine_key: { Args: { _name: string }; Returns: string }
     }
     Enums: {
